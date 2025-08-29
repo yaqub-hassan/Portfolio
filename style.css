@@ -1,0 +1,120 @@
+:root{
+  --primary: #007bff;
+  --accent-start: #00aaff;
+  --accent-end: #7a00ff;
+  --muted: #6c757d;
+}
+
+/* Reset & base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family: "Poppins", "Segoe UI", Tahoma, sans-serif;
+  color:#222;
+  background:#f8f9fa;
+  scroll-behavior:smooth;
+  padding-top:72px; /* space for fixed navbar */
+}
+section { scroll-margin-top: 84px; }
+
+/* NAVBAR */
+.navbar { transition: background .25s ease, box-shadow .25s ease; }
+.navbar .navbar-brand { display:flex; align-items:center; gap:.5rem; }
+.navbar .nav-link { color: rgba(255,255,255,0.9); margin-left:.25rem; }
+.navbar .nav-link:hover { color: #fff; text-decoration:underline; }
+
+/* HERO */
+.hero{
+  min-height: 80vh;
+  padding: 5rem 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#fff;
+  background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+  position:relative;
+  overflow:hidden;
+}
+
+/* ensure overlay does NOT block clicks */
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.08;
+  background-image: url('https://source.unsplash.com/1600x900/?technology,code');
+  background-size:cover;
+  background-position:center;
+  filter: blur(1px);
+  pointer-events: none; /* IMPORTANT: allow clicks through overlay */
+}
+
+.hero-content{ position:relative; z-index:2; }
+.accent{ color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,0.18); }
+
+/* SECTION TITLES */
+.section-title { color: var(--primary); font-weight:600; margin-bottom:1rem; }
+
+/* ABOUT */
+#about { padding-top: 1rem; padding-bottom: 1rem; }
+.profile-img{
+  width:260px; height:260px; object-fit:cover; border-radius:12px;
+  border:6px solid rgba(255,255,255,0.08);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* CARDS */
+.card{ border:0; border-radius:12px; }
+.skill-card, .service-card, .portfolio-item{
+  transition: transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s;
+}
+.skill-card:hover, .service-card:hover, .portfolio-item:hover{
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(14,30,50,0.12);
+}
+
+/* portfolio images */
+.portfolio-item img{ height:200px; object-fit:cover; }
+
+/* CONTACT */
+#contact a{ color: var(--primary); text-decoration:none; }
+#contact a:hover{ text-decoration:underline; color: #0056b3; }
+
+/* FOOTER */
+footer{ background:#0b0b0b; color:#dcdcdc; }
+
+/* Compact, equal-height project cards */
+.compact-card .card-body { padding: 1rem; }
+.compact-card .card-title { font-size: 1.05rem; margin-bottom: .5rem; }
+.compact-card .card-text { margin-bottom: .75rem; }
+
+/* make all portfolio cards visually equal and compact */
+.portfolio-item.compact-card { border-radius: 10px; }
+.portfolio-item.compact-card .card-body { display:flex; flex-direction:column; padding:1rem; }
+
+/* ensure button sticks to bottom area and cards equal height */
+.portfolio-item.compact-card .btn { margin-top: auto; }
+
+/* certificate card style */
+.cert-card { border-radius: 8px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 6px 18px rgba(10,20,40,0.06); }
+
+/* slightly reduce default card heights to look compact */
+.card { min-height: 0; }
+
+/* fine-tune responsive spacing for compact cards */
+@media (max-width: 767px) {
+  .compact-card .card-body { padding: .75rem; }
+  .section-title { font-size: 1.2rem; }
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 991px){
+  .profile-img{ width:200px; height:200px; margin:auto; display:block; }
+  .hero{ padding:4rem 1rem; min-height:60vh; }
+}
+@media (max-width: 576px){
+  .hero h1{ font-size:1.8rem; }
+  .hero p{ font-size:0.95rem; }
+}
